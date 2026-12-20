@@ -115,6 +115,11 @@ svg text{font-family:var(--f-body)}
 #ballot .status{font-size:13px;padding:10px 12px;border-radius:8px;background:#F5EEE3}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media (max-width:720px){#acttag{display:none}#bar{gap:6px}#bar button{padding:6px 7px}}
+#app{grid-template-columns:minmax(0,1fr)}#bar{min-width:0}
+@media (max-width:600px){#bPres{display:none}#bar{gap:6px;padding-left:10px;padding-right:10px}#bar button{min-height:40px;min-width:40px;font-size:14px}#count{min-width:52px}}
+@media (max-width:420px){#bFull{display:none}}
+#rotHint{display:none}
+@media (orientation:portrait) and (max-width:600px){#rotHint{display:block;position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:rgba(227,209,184,.14);border:1px solid rgba(227,209,184,.3);color:var(--sand);font:600 13px var(--f-body);padding:8px 14px;border-radius:999px;white-space:nowrap;z-index:5}}
 </style>
 <div id="app">
   <div id="viewport"><div class="stage" id="stage" role="region" aria-live="polite"></div></div>
@@ -123,6 +128,7 @@ svg text{font-family:var(--f-body)}
       <div style="display:flex;gap:6px"><button id="tReset" type="button">Reiniciar reloj</button><button id="tPause" type="button">Pausar</button></div></div>
     <div id="ncontent"></div>
   </aside>
+  <div id="rotHint" role="note">Girá el celular para ver la lámina más grande ⟳</div>
   <nav id="bar" aria-label="Controles">
     <button id="bPrev" type="button" aria-label="Anterior">←</button>
     <span id="count">1 / 1</span>
